@@ -1,0 +1,38 @@
+{
+  "student": {
+    "name": "Alex Johnson",
+    "student_id": "NOVA-2026-0021"
+  },
+  "semesters": [
+    {
+      "name": "Fall 2025",
+      "courses": [
+        {
+          "name": "ENG 111 - College Composition I",
+          "credits": 3.0,
+          "grade": "A"
+        },
+        {
+          "name": "MTH 161 - Precalculus I",
+          "credits": 3.0,
+          "grade": "B+"
+        }
+      ]
+    },
+    {
+      "name": "Spring 2026 (Second Semester)",
+      "courses": [
+        {
+          "name": "ITP 150 - Python Programming",
+          "credits": 4.0,
+          "grade": "A-"
+        },
+        {
+          "name": "CSC 201 - Computer Science I",
+          "credits": 4.0,
+          "grade": "B"
+        }
+      ]
+    }
+  ]
+}
