@@ -1,0 +1,13 @@
+{% extends 'grades/base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Login Portal</h2>
+  <p>Choose a destination page and enter the matching password.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Access page</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'grades/base.html' %}
+
+{% block content %}
+<section class="grid">
+  <article class="card">
+    <h2>Teacher Data Entry</h2>
+    <p>Update student identity shown in Page 2.</p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="save_student">
+      {{ student_form.as_p }}
+      <button type="submit">Save student profile</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>Add Semester</h2>
+    <p>Create as many terms as needed (current and previous semesters).</p>
+    {% if student %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_semester">
+      {{ semester_form.as_p }}
+      <button type="submit">Add semester</button>
+    </form>
+    {% else %}
+      <p>Save a student profile first.</p>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <h2>Add Course + Grade</h2>
+    <p>Choose a course from a Northern Virginia catalog list, set credits, and grade.</p>
+    {% if student %}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_course">
+      {{ course_form.as_p }}
+      <button type="submit">Add course</button>
+    </form>
+    {% else %}
+      <p>Save a student profile first.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
