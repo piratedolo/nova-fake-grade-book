@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northern Virginia Gradebook</title>
+  <link rel="stylesheet" href="/static/grades/style.css">
+</head>
+<body>
+  <header>
+    <h1>Northern Virginia Gradebook (Second Semester)</h1>
+    <nav>
+      <a href="/">Login</a>
+      <a href="/student/">Student View</a>
+      <a href="/teacher/">Teacher Entry</a>
+      <a href="/logout/">Logout</a>
+    </nav>
+  </header>
+
+  {% if messages %}
+    <section class="messages">
+      {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
