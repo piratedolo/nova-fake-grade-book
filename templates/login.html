@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Page 1 — Login Portal</h2>
+  <p>Choose which page to access. Each role has a unique password.</p>
+  <form method="post" class="form-grid">
+    <label for="role">Role</label>
+    <select id="role" name="role" required>
+      <option value="student">Student Gradebook (Page 2)</option>
+      <option value="teacher">Teacher Data Entry (Page 3)</option>
+    </select>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p class="hint">
+    Demo defaults: student password = <code>student123</code>, teacher password = <code>teacher123</code>
+  </p>
+</section>
+{% endblock %}

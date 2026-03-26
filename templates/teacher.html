@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Page 3 — Teacher Data Entry</h2>
+  <p>Manage student data, semesters, and courses. This page drives the student gradebook page.</p>
+
+  <form method="post" id="teacher-form">
+    <div class="form-grid">
+      <label>Student Name</label>
+      <input type="text" name="student_name" value="{{ student.name }}" required />
+      <label>Student ID</label>
+      <input type="text" name="student_id" value="{{ student.student_id }}" required />
+    </div>
+
+    <h3>Semesters</h3>
+    <div id="semesters-container"></div>
+
+    <button type="button" id="add-semester">+ Add Semester</button>
+    <button type="submit">Save Gradebook</button>
+  </form>
+</section>
+
+<script>
+  const catalog = {{ catalog|tojson }};
+  const gradeScale = {{ grade_scale|tojson }};
+  const existingSemesters = {{ semesters|tojson }};
+
+  const container = document.getElementById('semesters-container');
+  const addSemesterBtn = document.getElementById('add-semester');
+
+  function gradeOptions(selected = 'A') {
+    return gradeScale.map(g => `<option value="${g}" ${g === selected ? 'selected' : ''}>${g}</option>`).join('');
+  }
+
+  function courseOptions(selected = '') {
+    return catalog.map(c => `<option value="${c}" ${c === selected ? 'selected' : ''}>${c}</option>`).join('');
+  }
+
+  function addCourse(semesterEl, course = { name: catalog[0], credits: 3.0, grade: 'A' }) {
+    const courseRow = document.createElement('div');
+    courseRow.className = 'course-row';
+    courseRow.innerHTML = `
+      <select name="course_name">${courseOptions(course.name)}</select>
+      <input name="credits" type="number" min="0" step="0.5" value="${course.credits}" />
+      <select name="grade">${gradeOptions(course.grade)}</select>
+      <input name="course_semester_idx" type="hidden" value="${semesterEl.dataset.semesterIndex}" />
+      <button type="button" class="danger remove-course">Remove Course</button>
+    `;
+    semesterEl.querySelector('.courses').appendChild(courseRow);
+    courseRow.querySelector('.remove-course').addEventListener('click', () => courseRow.remove());
+  }
+
+  function addSemester(name = '') {
+    const semesterEl = document.createElement('section');
+    semesterEl.className = 'semester-block';
+    semesterEl.dataset.semesterIndex = document.querySelectorAll('.semester-block').length;
+    semesterEl.innerHTML = `
+      <div class="semester-head">
+        <input name="semester_name" placeholder="e.g., Spring 2026" value="${name}" required />
+        <button type="button" class="danger remove-semester">Remove Semester</button>
+      </div>
+      <div class="courses"></div>
+      <button type="button" class="add-course">+ Add Course</button>
+    `;
+
+    container.appendChild(semesterEl);
+
+    semesterEl.querySelector('.add-course').addEventListener('click', () => addCourse(semesterEl));
+    semesterEl.querySelector('.remove-semester').addEventListener('click', () => semesterEl.remove());
+
+    return semesterEl;
+  }
+
+  addSemesterBtn.addEventListener('click', () => {
+    const s = addSemester('New Semester');
+    addCourse(s);
+  });
+
+  if (existingSemesters.length) {
+    existingSemesters.forEach(semester => {
+      const semEl = addSemester(semester.name);
+      if (semester.courses.length) {
+        semester.courses.forEach(course => addCourse(semEl, course));
+      } else {
+        addCourse(semEl);
+      }
+    });
+  } else {
+    const semEl = addSemester('Spring 2026 (Second Semester)');
+    addCourse(semEl);
+  }
+</script>
+{% endblock %}

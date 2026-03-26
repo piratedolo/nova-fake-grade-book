@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Page 2 — Student Gradebook</h2>
+  <p><strong>Name:</strong> {{ student.name }} | <strong>Student ID:</strong> {{ student.student_id }}</p>
+  <p><strong>Cumulative Credits:</strong> {{ cumulative.total_credits }} | <strong>Cumulative GPA:</strong> {{ cumulative.gpa }}</p>
+</section>
+
+{% for semester in semesters %}
+<section class="card">
+  <h3>{{ semester.name }}</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Course</th>
+        <th>Credits</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for course in semester.courses %}
+      <tr>
+        <td>{{ course.name }}</td>
+        <td>{{ '%.2f'|format(course.credits) }}</td>
+        <td>{{ course.grade }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p><strong>Semester Credits:</strong> {{ term_stats[semester.name].total_credits }} | <strong>Semester GPA:</strong> {{ term_stats[semester.name].gpa }}</p>
+</section>
+{% endfor %}
+{% endblock %}
